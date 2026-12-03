@@ -16,7 +16,16 @@
       "Bash(curl -s \"https://rdap.registry.google/domain/nicholasle.dev\" --max-time 15)",
       "Bash(curl -s \"https://rdap.org/domain/nicholasle.dev\" --max-time 15 -L)",
       "Bash(curl -s \"https://www.whoxy.com/nicholasle.dev\" --max-time 15 -A \"Mozilla/5.0\")",
-      "Bash(curl -s \"https://viewdns.info/whois/?domain=nicholasle.dev\" --max-time 15 -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\")"
+      "Bash(curl -s \"https://viewdns.info/whois/?domain=nicholasle.dev\" --max-time 15 -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP Status: %{http_code}\\\\nTotal time: %{time_total}s\\\\n\" https://nicholasleportfolio.netlify.app/ --max-time 15)",
+      "Bash(curl -s https://nicholasleportfolio.netlify.app/ --max-time 15)",
+      "Bash(curl -s https://nicholasleportfolio.netlify.app/ --max-time 15 -o /tmp_index.html)",
+      "Bash(node -e \"console.log\\(require\\('playwright'\\)\\)\")",
+      "Bash(npx --no-install playwright --version)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -A \"Mozilla/5.0\" --max-time 15 \"https://www.linkedin.com/in/nicholas-le-0b7704285/\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s https://nicholasleportfolio.netlify.app/script.js --max-time 15 -o /private/tmp/claude-501/-Users-brendanguyen-Downloads-personal-website/a49e71e8-efb6-452a-9fd2-686ce6c45347/scratchpad/live_script.js)",
+      "Bash(node --check /private/tmp/claude-501/-Users-brendanguyen-Downloads-personal-website/a49e71e8-efb6-452a-9fd2-686ce6c45347/scratchpad/live_script.js)"
     ]
   }
 }
