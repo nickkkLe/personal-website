@@ -174,13 +174,15 @@
                     <div class="project-card">
                         <span class="pcb-ref">J1</span>
                         <div class="project-content">
-                            <h3>emnico — custom 8-bit processor</h3>
-                            <p>custom accumulator-based processor built in verilog for cse141l, using a 9-bit instruction format tailored to three specific programs rather than general-purpose use. designed a full datapath with a program counter, control decoder, alu, 8-register file, and carry/zero flags. the isa uses an implicit accumulator model to fit operations into 9 bits, and handles wider values by splitting them into 8-bit byte pairs across data memory.</p>
+                            <h3>emnico: custom 8-bit processor</h3>
+                            <p>custom 8-bit accumulator-style processor for cse141l with a fixed 9-bit instruction format, optimized for three target programs under a tight instruction-width budget. implemented the cpu in systemverilog: program counter, instruction memory, control decoder, alu, accumulator, register file, data memory, and carry/zero flags. wrote a matching assembler to turn custom assembly into 9-bit machine code, verified execution in modelsim, and synthesized in quartus. hand-wrote routines including signed 16&times;16 &rarr; 32-bit multiplication from single-byte alu operations.</p>
                             <div class="project-tech">
-                                <span>verilog</span>
-                                <span>rtl design</span>
+                                <span>systemverilog</span>
+                                <span>quartus</span>
+                                <span>modelsim</span>
+                                <span>fpga</span>
+                                <span>assembly</span>
                                 <span>isa design</span>
-                                <span>digital logic</span>
                                 <span>computer architecture</span>
                             </div>
                         </div>
@@ -188,6 +190,22 @@
 
                     <div class="project-card">
                         <span class="pcb-ref">J2</span>
+                        <div class="project-content">
+                            <h3>sha-256 hardware accelerator</h3>
+                            <p>sha-256 in systemverilog for ece 111 as a single-fsm datapath running one round per cycle. reworked the message schedule into a 16-word sliding window instead of 64 words, cutting schedule registers from 2048 to 512 bits with 0 inferred block-memory bits. synthesized to an arria ii gx at 154.77 mhz fmax using 1052 aluts and 1107 registers, with no inferred latches or megafunctions, and verified against a self-checking modelsim testbench. also built a clock-domain-crossing synchronizer using a 4-phase req-ack handshake to move 32-bit data between asynchronous clock domains without loss.</p>
+                            <div class="project-tech">
+                                <span>systemverilog</span>
+                                <span>quartus</span>
+                                <span>modelsim</span>
+                                <span>arria ii gx fpga</span>
+                                <span>clock domain crossing</span>
+                                <span>digital design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="pcb-ref">J3</span>
                         <div class="project-content">
                             <h3>sports analytics betting engine</h3>
                             <p>end-to-end sports analytics engine for identifying +EV player prop bets using distributional modeling with Monte Carlo simulation. features advanced matchup analysis with Bayesian shrinkage, automated NBA data ingestion with DuckDB, and fractional Kelly criterion for optimal bankroll management.</p>
@@ -203,7 +221,7 @@
                     </div>
 
                     <div class="project-card">
-                        <span class="pcb-ref">J3</span>
+                        <span class="pcb-ref">J4</span>
                         <div class="project-content">
                             <h3>ucsd robosub team website</h3>
                             <p>full-stack platform for UCSD RoboSub with dynamic content management, user authentication, and role-based access control. implemented responsive react components and integrated backend functionality.</p>
@@ -218,7 +236,7 @@
                     </div>
 
                     <div class="project-card">
-                        <span class="pcb-ref">J4</span>
+                        <span class="pcb-ref">J5</span>
                         <div class="project-content">
                             <h3>hookpoint collaboration game</h3>
                             <p>unity video game with dynamic hooking mechanics using c# coroutines and physics joints. optimized navmesh generation and custom a* heuristics for improved ai pathfinding efficiency.</p>
@@ -232,7 +250,7 @@
                     </div>
 
                     <div class="project-card">
-                        <span class="pcb-ref">J5</span>
+                        <span class="pcb-ref">J6</span>
                         <div class="project-content">
                             <h3>golf academy performance tracker</h3>
                             <p>ios app for goose creek golf academy that authenticates users via firebase auth and displays interactive charts to track swing performance trends and reduce manual data lookup.</p>
@@ -309,6 +327,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.3.4/tsparticles.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    <script src="script.js?v=1.3"></script>
+    <script src="script.js?v=1.4"></script>
 </body>
 </html>

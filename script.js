@@ -409,31 +409,30 @@ function initExpChip() {
 
     const EXP_DATA = {
         see: {
-            ref: 'U1', role: 'undergraduate research assistant',
+            ref: 'U1', role: 'undergraduate researcher',
             company: 'system energy efficiency (see) lab, uc san diego',
             companyUrl: 'https://seelab.ucsd.edu/index.html',
             duration: 'april 2026 — present',
             logos: [{ src: 'see-logo.png', alt: 'SEE Lab', lg: false }, { src: 'ucsd.png', alt: 'UC San Diego', lg: false }],
-            highlights: ['82× clustering speedup', '10,000× energy reduction', 'vs. GPU baseline'],
-            shortDesc: 'building hardware-software systems that push analog in-memory computing past the limits of traditional digital accelerators, achieving energy and throughput gains that GPU baselines can\'t touch. research conducted under Prof. Tajana Šimunić Rosing.',
+            highlights: ['~7.46M clusters reproduced', 'within 0.001% of reference', 'NVIDIA Blackwell (sm_120)'],
+            shortDesc: 'getting GPU-accelerated mass spectrometry tools built on hyperdimensional computing (HDC) running correctly on NVIDIA Blackwell GPUs. research conducted under Prof. Tajana Šimunić Rosing.',
             bullets: [
-                'researching analog in-memory computing accelerators for mass spectrometry clustering pipelines',
-                'implementing HDC pipelines mapping binary hypervectors into PCM cells for ultra-low-energy inference',
-                'developing RTL modules for 3D-stacked memory architectures under Prof. Tajana Šimunić Rosing',
+                'reproduced the published HyperSpec GPU spectral-clustering benchmark (PXD000561, ~7.46M clusters) to within 0.001% of the reference run, after porting its CUDA kernels from Numba to CuPy RawKernels to run on Blackwell (sm_120) GPUs',
+                'diagnosed a silent failure causing HyperOMS, a GPU open-modification search engine built on HDC, to return zero identifications on Blackwell; traced it with cuobjdump to an sm_89-only binary and rebuilt it against a locally provisioned CUDA 12.9 toolchain, resolving C++17 host-compiler and nvlink incompatibilities',
             ],
-            tags: ['in-memory computing', 'hdc', 'rtl', 'phase change memory', 'hardware-software co-design', 'cycle-accurate simulation']
+            tags: ['cuda', 'cupy', 'hdc', 'gpu architecture', 'cuobjdump', 'nvidia blackwell', 'python', 'c++']
         },
         kyte: {
             ref: 'U2', role: 'co-founder & ceo',
             company: 'kyte', companyUrl: null,
-            duration: 'january 2025 — may 2025',
+            duration: 'january 2026 — present',
             logos: [{ src: 'kyte.png', alt: 'Kyte', lg: true }],
-            highlights: ['40,000+ students reached', '3,000+ weekly orders', 'sub-40 min delivery SLA'],
-            shortDesc: 'co-founded a campus delivery startup at UC San Diego, built the full platform from scratch, scaled to thousands of weekly orders, and kept delivery under 40 minutes end to end.',
+            highlights: ['40,000+ students reached', '3,000+ weekly orders', 'sub-25 min delivery SLA target'],
+            shortDesc: 'co-founded a campus delivery startup at UC San Diego, built the full platform from scratch, scaled to thousands of weekly orders, and built for a sub-25-minute delivery SLA.',
             bullets: [
-                'founded and scaled a college delivery marketplace serving UC San Diego',
-                'architected a multi-sided platform with Next.js, TypeScript, PostgreSQL, and Redis/BullMQ',
-                'engineered a fault-tolerant order engine with payment idempotency and real-time dispatch routing',
+                'co-founded and lead a college delivery startup, owning strategy, go-to-market, and product roadmap for a multi-sided marketplace (customer, runner, and admin clients) built for UCSD\'s 40,000-student campus',
+                'engineered a concurrent backend with Next.js, TypeScript, PostgreSQL (Neon), and Redis/BullMQ, building a fault-tolerant transactional engine with strict payment idempotency',
+                'built real-time state management and live dispatch routing for meetpoint-based fulfillment, using schema-driven API contracts',
             ],
             tags: ['next.js', 'typescript', 'postgresql', 'redis', 'bullmq', 'api design', 'ci/cd']
         },
@@ -445,7 +444,7 @@ function initExpChip() {
             highlights: ['sub-100ms p99 latency', 'HL7 v2.1–2.7 + FHIR R3–R5', 'multi-tenant isolation'],
             shortDesc: 'built the core data interoperability layer for a healthcare AI platform, covering HL7/FHIR parsing, intelligent field mapping with LLMs, and a distributed backend held to enterprise security standards.',
             bullets: [
-                'built a FastAPI service for healthcare interoperability across HL7, FHIR, CCDA, and X12 formats',
+                'built FastAPI microservices handling HL7, FHIR, and X12 healthcare data with async processing, PostgreSQL, and Redis caching, deployed to GCP Cloud Run via CI/CD',
                 'integrated LangChain with OpenAI and Anthropic for intelligent field mapping and vector search',
                 'architected distributed microservices with OWASP-compliant security and Prometheus observability',
             ],
